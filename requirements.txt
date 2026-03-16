@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+surya-ocr==0.17.1
+transformers==4.56.1
+sqlalchemy
+pydantic
+pydantic-settings
+python-multipart
+pillow
+pdf2image
+python-dotenv
+aiofiles
+requests

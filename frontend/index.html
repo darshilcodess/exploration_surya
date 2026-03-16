@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline OCR Document Scanner</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+            <h1>DocDigitize <span>Offline</span></h1>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Upload Section -->
+            <section id="upload-section" class="card">
+                <h2>Upload Document</h2>
+                <p>Upload a PDF or Image for OCR processing</p>
+                <div class="upload-controls">
+                    <label for="file-input" class="file-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                        <span>Choose File</span>
+                        <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg">
+                    </label>
+                    <button id="upload-btn" class="btn primary">Process OCR</button>
+                </div>
+                <div id="upload-status" class="status-indicator"></div>
+            </section>
+
+            <div class="layout-grid">
+                <!-- Document List Section -->
+                <section id="list-section" class="card">
+                    <div class="card-header">
+                        <h2>Recent Documents</h2>
+                        <button id="refresh-btn" class="btn ghost">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        </button>
+                    </div>
+                    <ul id="doc-list" class="doc-list">
+                        <!-- Documents will be loaded here -->
+                        <div class="empty-state">No documents uploaded yet</div>
+                    </ul>
+                </section>
+
+                <!-- Document Viewer Section -->
+                <section id="viewer-section" class="card viewer-card hidden">
+                    <div class="viewer-header">
+                        <h2 id="viewer-title">Document Name</h2>
+                        <button id="close-viewer" class="btn ghost">Close</button>
+                    </div>
+                    
+                    <div class="viewer-panels">
+                        <!-- Panel 1: Original -->
+                        <div class="panel">
+                            <h3>Original Document</h3>
+                            <div id="original-preview" class="panel-content preview-container">
+                                <!-- PDF or Image preview -->
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Raw OCR -->
+                        <div class="panel">
+                            <h3>Raw OCR Text</h3>
+                            <div id="raw-text" class="panel-content text-container">
+                                <pre></pre>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: Reconstructed -->
+                        <div class="panel">
+                            <h3>Digital Reconstruction</h3>
+                            <div id="reconstructed-html" class="panel-content html-container">
+                                <!-- Reconstructed HTML content -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="loading-overlay" class="overlay hidden">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <p>Processing with Surya OCR...</p>
+        </div>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>
